@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Yoga Pose Detection</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+<div class="overlay"></div>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="login-card">
+
+        <div class="text-center mb-4">
+            <h2>🧘 Yoga Pose Detection</h2>
+            <p>Login to Continue</p>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-warning">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="username"
+                    placeholder="Enter Username"
+                    required>
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    name="password"
+                    placeholder="Enter Password"
+                    required>
+
+            </div>
+
+            <div class="form-check mb-3">
+
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="showPassword">
+
+                <label
+                    class="form-check-label"
+                    for="showPassword">
+
+                    Show Password
+
+                </label>
+
+            </div>
+
+            <button class="btn btn-success w-100">
+                Login
+            </button>
+
+        </form>
+
+        <hr>
+
+        <div class="text-center">
+
+            Don't have an account?
+
+            <br><br>
+
+            <a href="{{ url_for('register') }}" class="btn btn-outline-light">
+
+                Register Here
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const password=document.getElementById("password");
+
+document.getElementById("showPassword").addEventListener("change",function(){
+
+    password.type=this.checked ? "text":"password";
+
+});
+
+</script>
+
+</body>
+</html>

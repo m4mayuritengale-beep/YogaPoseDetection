@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yoga Pose Detection</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+
+    <div class="dashboard-card mb-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <h2>🧘 AI Yoga Pose Detection</h2>
+
+           <a href="{{ url_for('dashboard') }}"
+   class="btn btn-outline-light">
+
+    ⬅ Dashboard
+
+</a>
+        </div>
+
+    </div>
+      <!-- Buttons -->
+
+           
+    <div class="controls">
+
+    <button id="startBtn" class="btn btn-success">
+        ▶ Start Detection
+    </button>
+
+    <button id="stopBtn" class="btn btn-danger">
+        ⏹ Stop Detection
+    </button>
+
+</div>
+
+
+
+     <div class="row">
+
+        <!-- Camera -->
+
+        <div class="col-lg-8">
+
+            <div class="dashboard-card">
+
+                <h4 class="mb-3">
+                    Live Camera
+                </h4>
+
+                
+
+                    <!-- Webcam stream will come here -->
+
+                   <div class="camera-box">
+                    <img
+    id="videoFeed"
+    src=""
+    class="img-fluid rounded">
+                    </div>
+                
+
+            </div>
+
+        </div>
+
+        <!-- Right Panel -->
+
+        <div class="col-lg-4">
+
+            <!-- Pose -->
+
+            <div class="dashboard-card mb-3">
+
+                <h5>Current Pose</h5>
+
+                <h3 id="poseName">
+
+                    Waiting...
+
+                </h3>
+               
+
+            </div>
+
+            <!-- Confidence -->
+
+            <div class="dashboard-card mb-3">
+
+                <h5>Confidence</h5>
+
+                <h2 id="confidence">
+
+                    0 %
+
+                </h2>
+                 
+
+            </div>
+
+            <!-- Status -->
+
+            <div class="dashboard-card mb-3">
+
+                <h5>Status</h5>
+
+                <h3 id="status">
+
+                    Not Started
+
+                </h3>
+               
+
+                <button
+                    id="voiceBtn"
+                    class="btn btn-secondary w-40 mt-2">
+
+                    🎤 Voice Assistant OFF
+
+    </button>
+
+            </div>
+        </div>
+
+    </div>
+
+<!-- Benefits -->
+
+<div class="dashboard-card mt-4">
+
+    <h5>Pose Benefits</h5>
+
+    <p id="benefits">
+        Benefits will appear here.
+    </p>
+
+</div>
+
+</div>   <!-- Close container here -->
+
+<script src="/static/js/script.js"></script>
+
+</body>
+
+</html>
